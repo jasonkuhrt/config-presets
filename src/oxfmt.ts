@@ -2,7 +2,7 @@ import { defineConfig } from 'oxfmt';
 
 /**
  * @description Formatting for Effect TypeScript projects, written for Oxfmt
- * 0.77.0.
+ * 0.83.0.
  *
  * Use it as the whole config (`export { default } from
  * '@jasonkuhrt/config-presets/oxfmt'`) or spread it and extend `ignorePatterns`

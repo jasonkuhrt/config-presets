@@ -5,7 +5,7 @@ One strict policy for Effect TypeScript projects run on Bun, as three presets: a
 ## Install
 
 ```sh
-bun add -d @jasonkuhrt/config-presets @effect/tsgo@0.67.5 @types/bun oxfmt@0.77.0 oxlint@1.92.0 tsrs@0.23.0-ts7.1.0-beta
+bun add -d @jasonkuhrt/config-presets @effect/tsgo@0.79.0 @types/bun oxfmt@0.83.0 oxlint@1.98.0 tsrs@7.1.0
 ```
 
 The presets are written for these exact tool versions, which the package declares as peer dependencies.

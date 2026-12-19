@@ -2,7 +2,7 @@ import { defineConfig } from 'oxlint';
 
 /**
  * @description A strict lint policy for Effect TypeScript projects, written for
- * Oxlint 1.92.0 with its type-aware backend.
+ * Oxlint 1.98.0 with its type-aware backend.
  *
  * Every category is on at error, warnings fail the run, and an unused disable
  * directive is itself an error. A rule is off only for one of these reasons,
@@ -90,9 +90,10 @@ const preset = defineConfig({
     'jsdoc/require-yields': 'off',
     'jsdoc/require-yields-type': 'off',
 
-    // Named exports only, no `any` or non-null assertion, and type-only
-    // imports and exports marked as such.
+    // Named exports only, no duplicate imports, no `any` or non-null
+    // assertion, and type-only imports and exports marked as such.
     'import/no-default-export': 'error',
+    'import/no-duplicates': 'error',
     'typescript/no-explicit-any': 'error',
     'typescript/no-non-null-assertion': 'error',
     'typescript/consistent-type-imports': 'error',
@@ -276,7 +277,6 @@ const preset = defineConfig({
     'import/consistent-type-specifier-style': 'off',
     'import/no-commonjs': 'off',
     'import/unambiguous': 'off',
-    'import/no-duplicates': 'off',
     'import/no-named-as-default': 'off',
     'oxc/no-async-await': 'off',
     'oxc/no-optional-chaining': 'off',

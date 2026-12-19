@@ -42,14 +42,17 @@
         // `Schema.Class<Self>(id)(fields)` into `fields.pipe(Schema.Class…)`,
         // which effect 4.1.2's overloads type with every field `unknown`.
         "pipeableMinArgCount": 2,
-        // Every Effect.fn variant, so effectFnOpportunity reaches every
-        // function whose body could be an Effect.fn.
-        "effectFn": [
-          "span",
-          "untraced",
-          "no-span",
-          "inferred-span",
-          "suggested-span"
+        // Only generator-backed Effect.fn variants ("span", "untraced"): every
+        // matched function already suspends its body in Effect.gen, so neither
+        // fix changes evaluation timing or adds unsolicited spans/error captures.
+        "effectFn": ["span", "untraced"],
+        // Require nominal brands on Schema classes/errors; exempt structural
+        // Schema.Opaque classes whose values are built as object literals.
+        "brandedSchemaClasses": [
+          "Class",
+          "TaggedClass",
+          "Error",
+          "TaggedError"
         ],
         // No "error" pattern: a TaggedError's key is its public _tag, and
         // moving a file must not rename the failure that consumers match on.
@@ -65,7 +68,7 @@
             "skipLeadingPath": ["src/"]
           }
         ],
-        // Every rule @effect/tsgo 0.67.5 ships is named here, so an upgrade
+        // Every rule @effect/tsgo 0.79.0 ships is named here, so an upgrade
         // that adds one shows up as a rule this list doesn't name. Deprecated
         // rules are left out: preferSchemaOverJson (superseded by globalJson
         // and globalJsonInEffect, both below) fails the check when it is named.
@@ -104,16 +107,20 @@
           "effectSucceedWithUndefined": "error",
           "effectSucceedWithVoid": "error",
           "effectTryWithoutCatch": "error",
+          "emptySchemaStructInTool": "error",
           "errorPayloadShadowsName": "error",
           "extendsNativeError": "error",
           "failCauseToConstructor": "error",
           "flatMapConditionalToFilterOrFail": "error",
           "flatMapIdentityToFlatten": "error",
           "flatMapIgnoredParamToAndThen": "error",
+          "flatMapMapToZipWith": "error",
+          "flatMapProvideServiceToProvideServiceEffect": "error",
           "flatMapToMap": "error",
           "flatMapToTap": "error",
           "floatingEffect": "error",
           "floatingEffectInVitest": "error",
+          "forLoopPushToForEach": "error",
           "genericEffectServices": "error",
           "globalConsole": "error",
           "globalConsoleInEffect": "error",
@@ -144,6 +151,7 @@
           "matchEffectToMatch": "error",
           "matchToResultOrOption": "error",
           "missedPipeableOpportunity": "error",
+          "missingConcurrencyOption": "error",
           "missingEffectContext": "error",
           "missingEffectError": "error",
           "missingEffectServiceDependency": "error",
@@ -159,11 +167,15 @@
           "nonObjectEffectServiceType": "error",
           "obsoleteMatchImport": "error",
           "obsoleteSchemaImport": "error",
+          "onExitFailureToOnError": "error",
+          "optionMatchBooleanToPredicate": "error",
+          "optionMatchToCombinator": "error",
           "optionMatchToFromOption": "error",
           "outdatedApi": "error",
           "overriddenSchemaConstructor": "error",
           "preferBarrelImport": "error",
           "preferEffectArray": "error",
+          "preferEffectNumber": "error",
           "preferEffectRecord": "error",
           "preferEffectString": "error",
           "preferNamespaceImport": "error",
@@ -174,7 +186,9 @@
           "preferUnsafeConstructor": "error",
           "processEnv": "error",
           "processEnvInEffect": "error",
+          "promiseAllInEffect": "error",
           "promiseInEffectSuccess": "error",
+          "promiseRaceInEffect": "error",
           "provideLayerSucceedToProvideService": "error",
           "provideMergeAllToArray": "error",
           "raceFirstWithSleepToTimeout": "error",
@@ -196,6 +210,7 @@
           "schemaUnionOfLiterals": "error",
           "scopeInLayerEffect": "error",
           "serviceNotAsClass": "error",
+          "sqlTaggedRowTypeToSqlSchema": "error",
           "strictBooleanExpressions": "error",
           "suspendFailToFailSync": "error",
           "syncToSucceed": "error",
@@ -224,6 +239,11 @@
           // or more parameters. Dual APIs are a combinator design, not a
           // rule for every helper.
           "missingPipeableSignature": "off",
+          // Effect 4.2's own AGENTS.md and ai-docs define service layers as
+          // `static readonly layer = Layer.effect(...)`; Rolldown keeps unused
+          // module-level Layer.effect calls too, so banning static layers adds
+          // churn without saving bundle size.
+          "noStaticLayerOnService": "off",
           // Rejects Effect.provide(Layer) at the runtime root too, where it
           // is the correct way to own service lifetimes; its only remedy
           // there is a suppression. multipleEffectProvide and
